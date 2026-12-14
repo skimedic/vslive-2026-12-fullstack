@@ -1,0 +1,10 @@
+{
+  "project": "AutoLot.Dal",
+  "startupProject": "AutoLot.Dal",
+  "framework": "net11.0",
+  "configuration": "Debug",
+  "context": "ApplicationDbContext",
+  "verbose": false,
+  "noColor": false,
+  "prefixOutput": false
+}
