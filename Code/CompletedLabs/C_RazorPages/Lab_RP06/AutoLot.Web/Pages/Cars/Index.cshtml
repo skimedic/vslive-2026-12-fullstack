@@ -1,0 +1,17 @@
+﻿@page "{makeId?}/{makeName?}"
+@model AutoLot.Web.Pages.Cars.IndexModel
+@{
+    ViewData["Title"] = Model.MakeId.HasValue ? $"Vehicle Inventory for {Model.MakeName}" : "Vehicle Inventory";
+
+    if (Model.MakeId.HasValue)
+    {
+        <h1>Vehicle Inventory for @Model.MakeName</h1>
+        var mode = new ViewDataDictionary(ViewData) { { "ByMake", true } };
+        <partial name="Partials/_CarList" model="@Model.CarRecords" view-data="@mode"/>
+    }
+    else
+    {
+        <h1>Vehicle Inventory</h1>
+        <partial name="Partials/_CarList" model="@Model.CarRecords"/>
+    }
+}

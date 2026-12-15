@@ -1,0 +1,6 @@
+@model IEnumerable<Car>
+@{
+    ViewData["Title"] = "Inventory";
+}
+<h1>Vehicle Inventory</h1>
+<partial name="Partials/_CarList" model="@Model"/>

@@ -1,0 +1,7 @@
+namespace AutoLot.Web.Areas.Admin.Pages.Makes;
+
+public class EditModel(IAppLogger appLogger, IMakeDataService makeDataService) : BasePageModel<Make>(appLogger, makeDataService, "Edit Make")
+{
+    public Task OnGetAsync(int? id) => GetOneEntityAsync(id);
+    public Task<IActionResult> OnPostAsync() => SaveOneEntityAsync(BaseDataServiceInstance.UpdateAsync);
+}
