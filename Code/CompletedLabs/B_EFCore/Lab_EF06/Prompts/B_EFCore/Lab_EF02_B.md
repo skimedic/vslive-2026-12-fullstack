@@ -12,7 +12,7 @@ Derives from: IEntityTypeConfiguration<Car>
 Public properties:  
 - public const string IsNewQueryFilterName = "IsNew";
 - public const string IsDriveableFilterName = "IsDriveable";
-Overridden Configure method:
+Configure method:
 ```csharp
 	public void Configure(EntityTypeBuilder<Car> builder)
 	{
@@ -168,7 +168,7 @@ global using AutoLot.Models.Entities.Configuration;
 global using AutoLot.Models.ViewModels.Configuration;
 ```
 # Update the Models
-Add the [EntityTypeConfiguration(typeof(<configuration class name>))] to all of the entities and view models.  For example, the Car class should look like this:
+Add the [EntityTypeConfiguration(typeof(<configuration class name>))] to all of the entities (except the BaseEntity) and view models.  For example, the Car class should look like this:
 ```csharp
 [EntityTypeConfiguration(typeof(CarConfiguration))]
 ```

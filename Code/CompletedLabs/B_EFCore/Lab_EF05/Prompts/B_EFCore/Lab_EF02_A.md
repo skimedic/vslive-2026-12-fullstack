@@ -60,7 +60,7 @@ Properties:
 - DateBuilt (DateTime?)
 - Display (string, private set, attributes: Database Generated and Computed)
 - PetName (string, required, max length 50, DisplayName = "Pet Name")
-- MakeId (int, required, DisplayName = "Make")
+- MakeId (int, required, range(1, int.MaxValue), DisplayName = "Make")
 
 ## Class Name: CarDriver
 Location: Entities  
