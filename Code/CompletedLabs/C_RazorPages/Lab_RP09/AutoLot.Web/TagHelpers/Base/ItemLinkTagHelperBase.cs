@@ -17,7 +17,6 @@ public abstract class ItemLinkTagHelperBase : TagHelper
 
     protected ItemLinkTagHelperBase(IHttpContextAccessor contextAccessor, IUrlHelperFactory urlHelperFactory)
     {
-        //UrlHelper = urlHelperFactory.GetUrlHelper(contextAccessor.HttpContext.GetEndpoint()?.Metadata.GetMetadata<ActionDescriptor>());
         var httpContext = contextAccessor.HttpContext;
         var endpoint = httpContext?.GetEndpoint();
         var actionDescriptor = endpoint?.Metadata.GetMetadata<ActionDescriptor>() as ControllerActionDescriptor;
