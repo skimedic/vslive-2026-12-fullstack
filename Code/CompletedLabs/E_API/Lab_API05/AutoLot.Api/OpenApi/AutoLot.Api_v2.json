@@ -1,0 +1,2721 @@
+{
+  "openapi": "3.2.0",
+  "info": {
+    "title": "GetDocument.Insider | v2",
+    "description": "GetDocument Command-line Tool inside man",
+    "contact": {
+      "name": "Philip Japikse",
+      "url": "https://www.skimedic.com",
+      "email": "skimedic@gmail.com"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "version": "2.0",
+    "summary": "API Endpoints for the AutoLot application"
+  },
+  "paths": {
+    "/api/HealthCheck": {
+      "options": {
+        "tags": [
+          "HealthCheck"
+        ],
+        "summary": "Report supported API versions",
+        "description": "Returns the current API version and publishes supported and deprecated versions in response headers. Example: OPTIONS /api/healthcheck.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/HealthCheck": {
+      "options": {
+        "tags": [
+          "HealthCheck"
+        ],
+        "summary": "Report supported API versions",
+        "description": "Returns the current API version and publishes supported and deprecated versions in response headers. Example: OPTIONS /api/healthcheck.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/Version": {
+      "get": {
+        "tags": [
+          "Version"
+        ],
+        "summary": "Get version 2 information",
+        "description": "Returns the controller name and requested API version for API version 2. Example: GET /api/v2/version?api-version=2.0.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/Version": {
+      "get": {
+        "tags": [
+          "Version"
+        ],
+        "summary": "Get version 2 information",
+        "description": "Returns the controller name and requested API version for API version 2. Example: GET /api/v2/version?api-version=2.0.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/Version/{id}": {
+      "get": {
+        "tags": [
+          "Version"
+        ],
+        "summary": "Get version 2 information for an identifier",
+        "description": "Returns the controller name, requested API version, and supplied identifier for API version 2. Example: GET /api/v2/version/1?api-version=2.0.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The identifier to include in the version response.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/Version/{id}": {
+      "get": {
+        "tags": [
+          "Version"
+        ],
+        "summary": "Get version 2 information for an identifier",
+        "description": "Returns the controller name, requested API version, and supplied identifier for API version 2. Example: GET /api/v2/version/1?api-version=2.0.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The identifier to include in the version response.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/ContentNegotiation": {
+      "get": {
+        "tags": [
+          "ContentNegotiation"
+        ],
+        "summary": "List drivers in a negotiated format",
+        "description": "Returns all drivers using JSON, XML, or CSV according to the request's accepted media types. Example: GET /api/contentnegotiation with Accept: application/json.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Driver"
+                  }
+                }
+              },
+              "application/xml; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Driver"
+                  }
+                }
+              },
+              "text/csv; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Driver"
+                  }
+                }
+              },
+              "application/json": { },
+              "application/xml": { },
+              "text/csv": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { },
+              "application/xml": { },
+              "text/csv": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { },
+              "application/xml": { },
+              "text/csv": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/ContentNegotiation": {
+      "get": {
+        "tags": [
+          "ContentNegotiation"
+        ],
+        "summary": "List drivers in a negotiated format",
+        "description": "Returns all drivers using JSON, XML, or CSV according to the request's accepted media types. Example: GET /api/contentnegotiation with Accept: application/json.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Driver"
+                  }
+                }
+              },
+              "application/xml; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Driver"
+                  }
+                }
+              },
+              "text/csv; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Driver"
+                  }
+                }
+              },
+              "application/json": { },
+              "application/xml": { },
+              "text/csv": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { },
+              "application/xml": { },
+              "text/csv": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { },
+              "application/xml": { },
+              "text/csv": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/DataShaping": {
+      "get": {
+        "tags": [
+          "DataShaping"
+        ],
+        "summary": "List drivers with selected fields",
+        "description": "Returns driver records containing only the requested fields. Example: GET /api/datashaping?fields=PersonInformation.",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Comma-separated list of driver fields to include in each result.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Driver"
+                  }
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/DataShaping": {
+      "get": {
+        "tags": [
+          "DataShaping"
+        ],
+        "summary": "List drivers with selected fields",
+        "description": "Returns driver records containing only the requested fields. Example: GET /api/datashaping?fields=PersonInformation.",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Comma-separated list of driver fields to include in each result.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Driver"
+                  }
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/DataShaping/{id}": {
+      "post": {
+        "tags": [
+          "DataShaping"
+        ],
+        "summary": "Update driver fields",
+        "description": "Updates selected driver fields from a JSON object supplied in the values query parameter. Example: POST /api/datashaping/1?values=%7B%22personInformation%22%3A%7B%7D%7D.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The identifier of the driver to update.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "values",
+            "in": "query",
+            "description": "A JSON object containing the driver fields to update, supplied as a query parameter.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/Driver"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/DataShaping/{id}": {
+      "post": {
+        "tags": [
+          "DataShaping"
+        ],
+        "summary": "Update driver fields",
+        "description": "Updates selected driver fields from a JSON object supplied in the values query parameter. Example: POST /api/datashaping/1?values=%7B%22personInformation%22%3A%7B%7D%7D.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The identifier of the driver to update.",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "values",
+            "in": "query",
+            "description": "A JSON object containing the driver fields to update, supplied as a query parameter.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/Driver"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "204": {
+            "description": "No Content",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/Hateoas": {
+      "get": {
+        "tags": [
+          "Hateoas"
+        ],
+        "summary": "Get a hypermedia response",
+        "description": "Returns a message with self, problem, logging, and error links. Example: GET /api/hateoas.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/Hateoas": {
+      "get": {
+        "tags": [
+          "Hateoas"
+        ],
+        "summary": "Get a hypermedia response",
+        "description": "Returns a message with self, problem, logging, and error links. Example: GET /api/hateoas.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/ScalarExamples/internal-status1": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get internal service status",
+        "description": "Returns the service's running status for internal use. Example: GET /api/scalarexamples/internal-status1.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-scalar-ignore": true
+      }
+    },
+    "/api/v2/ScalarExamples/internal-status1": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get internal service status",
+        "description": "Returns the service's running status for internal use. Example: GET /api/scalarexamples/internal-status1.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-scalar-ignore": true
+      }
+    },
+    "/api/ScalarExamples/internal-status2": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get internal service status without API documentation",
+        "description": "Returns the service's running status; this action is omitted from endpoint descriptions. Example: GET /api/scalarexamples/internal-status2.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/ScalarExamples/internal-status2": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get internal service status without API documentation",
+        "description": "Returns the service's running status; this action is omitted from endpoint descriptions. Example: GET /api/scalarexamples/internal-status2.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/ScalarExamples/documents-stable": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get stable document status",
+        "description": "Returns an empty success response for the stable-document example. Example: GET /api/scalarexamples/documents-stable.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-scalar-stability": "stable",
+        "x-codeSamples": [
+          {
+            "source": "curl -X GET https://api.example.com/documents",
+            "lang": "shell"
+          }
+        ]
+      }
+    },
+    "/api/v2/ScalarExamples/documents-stable": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get stable document status",
+        "description": "Returns an empty success response for the stable-document example. Example: GET /api/scalarexamples/documents-stable.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-scalar-stability": "stable",
+        "x-codeSamples": [
+          {
+            "source": "curl -X GET https://api.example.com/documents",
+            "lang": "shell"
+          }
+        ]
+      }
+    },
+    "/api/ScalarExamples/documents-experimental": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get experimental document status",
+        "description": "Returns an empty success response for the experimental-document example. Example: GET /api/scalarexamples/documents-experimental.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-scalar-stability": "experimental"
+      }
+    },
+    "/api/v2/ScalarExamples/documents-experimental": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get experimental document status",
+        "description": "Returns an empty success response for the experimental-document example. Example: GET /api/scalarexamples/documents-experimental.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-scalar-stability": "experimental"
+      }
+    },
+    "/api/ScalarExamples/documents-deprecated": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get deprecated document status",
+        "description": "Returns an empty success response for the deprecated-document example. Example: GET /api/scalarexamples/documents-deprecated.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-scalar-stability": "deprecated"
+      }
+    },
+    "/api/v2/ScalarExamples/documents-deprecated": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get deprecated document status",
+        "description": "Returns an empty success response for the deprecated-document example. Example: GET /api/scalarexamples/documents-deprecated.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-scalar-stability": "deprecated"
+      }
+    },
+    "/api/ScalarExamples/documents-badge": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get document badge example",
+        "description": "Returns an empty success response for the document badge example. Example: GET /api/scalarexamples/documents-badge.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-badges": [
+          {
+            "name": "New"
+          },
+          {
+            "name": "V2",
+            "position": "after",
+            "color": "#007bff"
+          }
+        ]
+      }
+    },
+    "/api/v2/ScalarExamples/documents-badge": {
+      "get": {
+        "tags": [
+          "ScalarExamples"
+        ],
+        "summary": "Get document badge example",
+        "description": "Returns an empty success response for the document badge example. Example: GET /api/scalarexamples/documents-badge.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        },
+        "x-badges": [
+          {
+            "name": "New"
+          },
+          {
+            "name": "V2",
+            "position": "after",
+            "color": "#007bff"
+          }
+        ]
+      }
+    },
+    "/api/Values/problem": {
+      "get": {
+        "tags": [
+          "Values"
+        ],
+        "summary": "Return a not-found problem",
+        "description": "Returns a not-found response to demonstrate problem handling. Example: GET /api/values/problem.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/Values/problem": {
+      "get": {
+        "tags": [
+          "Values"
+        ],
+        "summary": "Return a not-found problem",
+        "description": "Returns a not-found response to demonstrate problem handling. Example: GET /api/values/problem.",
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/Values/logging": {
+      "get": {
+        "tags": [
+          "Values"
+        ],
+        "summary": "Write a test error log",
+        "description": "Writes a test error message to the application log and returns an empty success response. Example: GET /api/values/logging.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/Values/logging": {
+      "get": {
+        "tags": [
+          "Values"
+        ],
+        "summary": "Write a test error log",
+        "description": "Writes a test error message to the application log and returns an empty success response. Example: GET /api/values/logging.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/Values/error": {
+      "get": {
+        "tags": [
+          "Values"
+        ],
+        "summary": "Demonstrate exception handling",
+        "description": "Throws a test exception to demonstrate the API's error-handling response. Example: GET /api/values/error.",
+        "parameters": [
+          {
+            "name": "api-version",
+            "in": "query",
+            "description": "The requested API version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "v",
+            "in": "query",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-api-version",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-ms-v",
+            "in": "header",
+            "description": "The requested API version",
+            "schema": {
+              "enum": [
+                "2.0"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/Values/error": {
+      "get": {
+        "tags": [
+          "Values"
+        ],
+        "summary": "Demonstrate exception handling",
+        "description": "Throws a test exception to demonstrate the API's error-handling response. Example: GET /api/values/error.",
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json; v=2.0; api-version=2.0": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": { }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Car": {
+        "required": [
+          "color",
+          "petName",
+          "makeId"
+        ],
+        "type": "object",
+        "properties": {
+          "color": {
+            "maxLength": 50,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "price": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "isDrivable": {
+            "type": "boolean"
+          },
+          "dateBuilt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "display": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "petName": {
+            "maxLength": 50,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "makeId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "makeNavigation": {
+            "$ref": "#/components/schemas/Make"
+          },
+          "radioNavigation": {
+            "$ref": "#/components/schemas/Radio"
+          },
+          "carDrivers": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CarDriver"
+            }
+          },
+          "drivers": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Driver"
+            }
+          },
+          "makeName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "timeStamp": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "CarDriver": {
+        "type": "object",
+        "properties": {
+          "driverId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "carId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "carNavigation": {
+            "$ref": "#/components/schemas/Car"
+          },
+          "driverNavigation": {
+            "$ref": "#/components/schemas/Driver"
+          },
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "timeStamp": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Driver": {
+        "type": "object",
+        "properties": {
+          "personInformation": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "cars": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Car"
+            }
+          },
+          "carDrivers": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CarDriver"
+            }
+          },
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "timeStamp": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Make": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 50,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "cars": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Car"
+            }
+          },
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "timeStamp": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Person": {
+        "required": [
+          "firstName",
+          "lastName"
+        ],
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "maxLength": 50,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lastName": {
+            "maxLength": 50,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "fullName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "Radio": {
+        "required": [
+          "radioId"
+        ],
+        "type": "object",
+        "properties": {
+          "hasTweeters": {
+            "type": "boolean"
+          },
+          "hasSubWoofers": {
+            "type": "boolean"
+          },
+          "radioId": {
+            "maxLength": 50,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "carId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "carNavigation": {
+            "$ref": "#/components/schemas/Car"
+          },
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "timeStamp": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Cars",
+      "description": "Operations related to cars"
+    },
+    {
+      "name": "ScalarExamples",
+      "description": "Operations related to Scalar UI"
+    }
+  ]
+}

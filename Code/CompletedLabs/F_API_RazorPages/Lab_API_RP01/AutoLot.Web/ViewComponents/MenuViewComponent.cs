@@ -1,0 +1,22 @@
+﻿// Copyright Information
+// ==================================
+// AutoLot - AutoLot.Web - MenuViewComponent.cs
+// All samples copyright Philip Japikse
+// http://www.skimedic.com 2026/11/28
+// ==================================
+
+namespace AutoLot.Web.ViewComponents;
+
+public class MenuViewComponent(IMakeDataService makeDataService) : ViewComponent
+{
+    //public IViewComponentResult Invoke()
+    //{
+    //    var makes = makeRepo.GetAllAsList() ?? [];
+    //    return View("MenuView", makes);
+    //}
+    public async Task<IViewComponentResult> InvokeAsync()
+    {
+        var makes = await makeDataService.GetAllAsync() ?? [];
+        return View("MenuView", makes);
+    }
+}

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Folder/">
+    <File Path="API_Lab3.txt" />
+  </Folder>
+  <Project Path="../../B_EFCore/Lab_EF09/AutoLot.Dal/AutoLot.Dal.csproj" />
+  <Project Path="../../B_EFCore/Lab_EF09/AutoLot.Models/AutoLot.Models.csproj" />
+  <Project Path="AutoLot.Api/AutoLot.Api.csproj" />
+  <Project Path="AutoLot.MinimalApi/AutoLot.MinimalApi.csproj" />
+  <Project Path="AutoLot.Services/AutoLot.Services.csproj" />
+</Solution>
