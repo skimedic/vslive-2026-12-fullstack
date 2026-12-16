@@ -5,7 +5,7 @@ Make sure to read and ingest the general instructions file (.github/copilot-inst
 
 All updates in this lab take place in the AutoLot.Services Project.
 # Update the project file
-Add the following to the AutoLot.Services.csproj file:
+Add the following to the AutoLot.Services.csproj file (if it doesn't already exist):
 ```xml
   <PropertyGroup>
     <Features>runtime-async=on</Features>

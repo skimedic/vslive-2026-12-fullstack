@@ -23,7 +23,7 @@ global using Serilog.Sinks.MSSqlServer;
 
 global using System.Data;
 global using System.Diagnostics;
-global using System.Relection;
+global using System.Reflection;
 global using System.Runtime.CompilerServices;
 ```
 
@@ -55,11 +55,11 @@ Contained Classes:
   - Properties:
     - TableName (string, required, AllowEmptyStrings = false)
     - Schema (string, required, AllowEmptyStrings = false)
-    - ConnectionStringName (string, required, AllowEmptyStrings = false)
+    - ConnectionStringName (string, required, AllowEmptyStrings = false) NOTE: This is the name of the connection string, not the connection string itself.
 Properties:  
 - General (GeneralSettings - defined above, required)
 - File (FileSettings - defined above, required)
-- MSSqlServer (SqlServerSettings - defined above, required)
+- MsSqlServer (SqlServerSettings - defined above, required)
 
 ### Interface Name: IAppLogger  
 Location: Logging/Interfaces  

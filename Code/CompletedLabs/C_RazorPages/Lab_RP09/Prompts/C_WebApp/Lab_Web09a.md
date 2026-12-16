@@ -5,7 +5,7 @@ Make sure to read and ingest the general instructions file (.github/copilot-inst
 
 All updates in this lab take place in the AutoLot.Services Project.
 # Update the project file
-Add the following to the AutoLot.Services.csproj file:
+Add the following to the AutoLot.Services.csproj file (if it doesn't already exist):
 ```xml
   <PropertyGroup>
     <Features>runtime-async=on</Features>
@@ -15,11 +15,11 @@ Add the following to the AutoLot.Services.csproj file:
 # Create directories
 Add the following directories to the AutoLot.Services project:
 
-DataServices
-DataServices/Dal
-DataServices/Interfaces
-DataServices/Interfaces/Base
-DataServices/Dal/Base
+DataServices  
+DataServices/Dal  
+DataServices/Interfaces  
+DataServices/Interfaces/Base  
+DataServices/Dal/Base  
 
 # Update the GlobalUsings.cs file
 Add the following global usings to the GlobalUsings.cs file:
