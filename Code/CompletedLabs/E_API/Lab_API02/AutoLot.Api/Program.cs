@@ -13,7 +13,7 @@ builder.Services.RegisterLoggingInterfaces();
 
 var mvcBuilder = builder.Services.AddControllers(options => options.Filters.Add(new CustomExceptionFilterAttribute(builder.Environment))).AddJsonOptions(options =>
 {
-    options.JsonSerializerOptions.PropertyNamingPolicy = null;
+    options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.PascalCase;
     options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
     options.JsonSerializerOptions.WriteIndented = true;
     options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;

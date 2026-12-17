@@ -20,7 +20,7 @@ var mvcBuilder = builder.Services.AddControllers(options =>
     //This is for controllers, not used by minimal APIs
     .AddJsonOptions(options =>
     {
-        options.JsonSerializerOptions.PropertyNamingPolicy = null;
+    	options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.PascalCase;
         options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
         options.JsonSerializerOptions.WriteIndented = true;
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
