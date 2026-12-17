@@ -1,0 +1,15 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 12
+}
+
+options {
+  url: {{uri}}HealthCheck?v=99
+  body: none
+  auth: none
+}
+
+params:query {
+  v: 99
+}
