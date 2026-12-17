@@ -9,3 +9,8 @@ global using Asp.Versioning;
 global using Asp.Versioning.Builder;
 global using Microsoft.OpenApi;
 global using Scalar.AspNetCore;
+
+global using Microsoft.AspNetCore.Http.Json;
+
+global using System.Text.Json;
+global using System.Text.Json.Serialization;
