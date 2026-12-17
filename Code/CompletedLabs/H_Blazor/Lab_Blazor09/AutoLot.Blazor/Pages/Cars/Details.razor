@@ -1,0 +1,73 @@
+@page "/cars/details/{Id:int}"
+@inherits CarBase
+<h1>Vehicle Details</h1>
+@if (_loading)
+{
+    <div>
+        <em>Loading...</em>
+    </div>
+    <PageTitle>Vehicle Details</PageTitle>
+}
+else if (Entity == null)
+{
+    <PageTitle>Vehicle Details</PageTitle>
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    <button type="button" class="btn btn-secondary" @onclick="LoadAsync">Try again</button>
+    <ListHelper RouteStart="cars"/>
+}
+else
+{
+    <PageTitle>@Entity.PetName Details</PageTitle>
+    <CarDetail CarInstance="Entity"/>
+    <EditHelper Id="@Entity.Id" RouteStart="cars"/>
+    <DeleteHelper Id="@Entity.Id" RouteStart="cars"/>
+    <ListHelper RouteStart="cars"/>
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private bool _loading = true;
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        var version = BeginLoad();
+        var id = Id;
+        _loading = true;
+        Entity = null;
+        ClearError();
+        try
+        {
+            var car = await FindCarAsync(id);
+            if (!IsCurrentLoad(version))
+            {
+                return;
+            }
+
+            Entity = car;
+            if (car is null)
+            {
+                ErrorMessage = "Vehicle not found.";
+            }
+        }
+
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (IsCurrentLoad(version))
+            {
+                ReportError("Unable to load the vehicle. Try again.", ex);
+            }
+        }
+        finally
+        {
+            if (IsCurrentLoad(version))
+            {
+                _loading = false;
+            }
+        }
+    }
+
+}

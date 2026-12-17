@@ -1,0 +1,28 @@
+@inherits AutoLotBase
+
+@code {
+
+    [Inject]
+    protected ICarDataService CarDataServiceInstance { get; set; }
+
+    protected Car Entity;
+    protected string ValidationErrorMessage;
+
+    protected void HandleInvalidSubmit(EditContext context)
+    {
+        ValidationErrorMessage = "Please correct the validation errors and try again.";
+    }
+
+    protected async Task<Car> FindCarAsync(int id)
+    {
+        try
+        {
+            return await CarDataServiceInstance.GetEntityAsync(id);
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+    }
+
+}

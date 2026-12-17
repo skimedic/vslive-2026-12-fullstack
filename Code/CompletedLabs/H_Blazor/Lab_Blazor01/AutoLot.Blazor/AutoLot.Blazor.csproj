@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+		<StaticWebAssetSpaFallbackEnabled>true</StaticWebAssetSpaFallbackEnabled>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug' and '$(WasmApplicationEnvironmentName)' == ''">
+		<WasmApplicationEnvironmentName>Development</WasmApplicationEnvironmentName>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release' and '$(WasmApplicationEnvironmentName)' == ''">
+		<WasmApplicationEnvironmentName>Production</WasmApplicationEnvironmentName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.Gateway" Version="11.*" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.*" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="11.*" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.*" />
+		<PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="11.*" />
+		<PackageReference Include="Microsoft.Extensions.Validation" Version="11.*" />
+		<PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.*">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Web.LibraryManager.Build" Version="3.*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\AutoLot.Blazor.Models\AutoLot.Blazor.Models.csproj" />
+	</ItemGroup>
+
+</Project>

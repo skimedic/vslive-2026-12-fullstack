@@ -1,0 +1,103 @@
+@page "/makes/delete/{Id:int}"
+@inherits MakeBase
+<PageTitle>Delete Make</PageTitle>
+<h1>Delete Make</h1>
+@if (IsLoading)
+{
+    <p>
+        <em>Loading...</em>
+    </p>
+}
+else if (Entity is null)
+{
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    <button type="button" class="btn btn-secondary" @onclick="LoadAsync">Try again</button>
+    <ListHelper RouteStart="makes"/>
+}
+else
+{
+    <MakeDetail MakeInstance="Entity"/>
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    @if (_confirming)
+    {
+        <section aria-labelledby="confirm-make-deletion">
+            <h2 id="confirm-make-deletion">Confirm deletion</h2>
+            <p>Delete @Entity.Name? This cannot be undone.</p>
+            <button type="button" class="btn btn-danger" disabled="@_isSubmitting" @onclick="DeleteAsync">
+                @(_isSubmitting
+                    ? "Deleting..."
+                    : "Confirm delete")
+            </button>
+            <button type="button" class="btn btn-secondary" disabled="@_isSubmitting" @onclick="CancelDelete">Cancel</button>
+        </section>
+    }
+    else
+    {
+        <button type="button" class="btn btn-danger" @onclick="ShowConfirmation">Delete</button>
+        <ListHelper RouteStart="makes"/>
+    }
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private bool _confirming;
+    private bool _isSubmitting;
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    private Task LoadAsync()
+    {
+        _confirming = false;
+        return LoadMakeAsync(Id);
+    }
+
+    private void ShowConfirmation() => _confirming = true;
+
+    private void CancelDelete()
+    {
+        _confirming = false;
+        ClearError();
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (!_confirming || _isSubmitting)
+        {
+            return;
+        }
+
+        var version = LoadVersion;
+        var make = Entity;
+        _isSubmitting = true;
+        ClearError();
+        try
+        {
+            await MakeDataServiceInstance.DeleteEntityAsync(make);
+            if (IsCurrentLoad(version))
+            {
+                Navigation.NavigateTo("/makes/index");
+            }
+        }
+        catch (InvalidOperationException ex)
+        {
+            if (IsCurrentLoad(version))
+            {
+                ReportError("Unable to delete the make. It may still be referenced by vehicles.", ex);
+            }
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (IsCurrentLoad(version))
+            {
+                ReportError("Unable to delete the make. It may still be referenced by vehicles; check the list before retrying.", ex);
+            }
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+
+}

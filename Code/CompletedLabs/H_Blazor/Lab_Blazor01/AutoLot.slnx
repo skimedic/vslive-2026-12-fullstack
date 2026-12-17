@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/SolutionItems/">
+    <File Path="../../global.json" />
+    <File Path="../../nuget.config" />
+    <File Path="createprojects_Blazor.cmd" />
+    <File Path="createprojects_Blazor.ps1" />
+    <File Path="createprojects_Blazor.sh" />
+    <File Path="Blazor_Lab1.txt" />
+  </Folder>
+  <Project Path="AutoLot.Blazor.Models/AutoLot.Blazor.Models.csproj" />
+  <Project Path="AutoLot.Blazor/AutoLot.Blazor.csproj" />
+</Solution>

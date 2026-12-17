@@ -1,0 +1,52 @@
+@page "/makes/create"
+@inherits MakeBase
+<PageTitle>Create Make</PageTitle>
+<h1>Create Make</h1>
+<EditForm Model="Entity" OnValidSubmit="CreateAsync">
+    <MakeEdit MakeInstance="Entity"/>
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    <div class="pt-4">
+        <button type="submit" class="btn btn-success" disabled="@_isSubmitting">
+            @(_isSubmitting
+                ? "Creating..."
+                : "Create")
+        </button>
+        | <ListHelper RouteStart="makes"/>
+    </div>
+</EditForm>
+
+@code {
+    private bool _isSubmitting;
+    protected override void OnInitialized() => Entity = new Make();
+
+    private async Task CreateAsync()
+    {
+        if (_isSubmitting)
+        {
+            return;
+        }
+
+        _isSubmitting = true;
+        ClearError();
+        try
+        {
+            var make = await MakeDataServiceInstance.AddEntityAsync(Entity) ?? throw new InvalidDataException("The service returned no created make.");
+            if (!IsDisposed)
+            {
+                Navigation.NavigateTo($"/makes/details/{make.Id}");
+            }
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (!IsDisposed)
+            {
+                ReportError("Unable to create the make. Check the list before retrying; the request may have completed.", ex);
+            }
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+
+}

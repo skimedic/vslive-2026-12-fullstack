@@ -1,0 +1,28 @@
+﻿@page "/cascading-parameters"
+<h3>Cascading Parameters</h3>
+<button type="button" @onclick="ChangeColor">Change Color</button>
+<button type="button" @onclick="ChangeLeastFavoriteColor">Change Least Favorite Color</button>
+<CascadingValue Value="FavoriteColor" IsFixed="false">
+    <CascadingValue Value="LeastFavoriteColor" Name="LeastFavoriteColor" IsFixed="false">
+        <Child></Child>
+    </CascadingValue>
+</CascadingValue>
+<h2>Page Values</h2>
+<div>Your favorite color is @FavoriteColor</div>
+<div>Your least favorite color is @LeastFavoriteColor</div>
+
+@code {
+    private string FavoriteColor = "Blue";
+    [CascadingParameter(Name = "LeastFavoriteColor")]
+    public string LeastFavoriteColor { get; set; }
+
+    private void ChangeColor()
+    {
+        FavoriteColor = "Pink";
+    }
+    private void ChangeLeastFavoriteColor()
+    {
+        LeastFavoriteColor = "Orange";
+        StateHasChanged();
+    }
+}

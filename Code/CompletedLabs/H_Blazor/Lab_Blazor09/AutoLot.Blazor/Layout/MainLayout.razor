@@ -1,0 +1,19 @@
+﻿@inherits LayoutComponentBase
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <SectionOutlet SectionName="top-bar"/>
+        <article class="content px-4">
+            <EnvironmentView Include="Development" Exclude="Staging, Production">
+                <div class="alert alert-warning">Development environment</div>
+            </EnvironmentView>
+            <EnvironmentView Include="Staging" Exclude="Development, Production">
+                <div class="alert alert-warning">Staging environment</div>
+            </EnvironmentView>
+            @Body
+        </article>
+    </main>
+</div>

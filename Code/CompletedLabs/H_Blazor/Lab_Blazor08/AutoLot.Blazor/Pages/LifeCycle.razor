@@ -1,0 +1,16 @@
+﻿@page "/lifecycle-demo"
+<PageTitle>LifeCycle Demo</PageTitle>
+<h2>LifeCycle Demo</h2>
+<button type="button" @onclick="IncrementDemoValue">Increment DemoValue</button>
+<span>DemoValue: @DemoValue</span>
+<LifeCycleDemo Title="Lifecycle Demo Component" DemoValue="@DemoValue"/>
+
+@code {
+    internal int DemoValue { get; set; }
+
+    void IncrementDemoValue()
+    {
+        DemoValue++;
+    }
+
+}

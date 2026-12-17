@@ -1,0 +1,81 @@
+@page "/makes/edit/{Id:int}"
+@inherits MakeBase
+<PageTitle>Edit Make</PageTitle>
+<h1>Edit Make</h1>
+@if (IsLoading)
+{
+    <p>
+        <em>Loading...</em>
+    </p>
+}
+else if (Entity is null)
+{
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    <button type="button" class="btn btn-secondary" @onclick="LoadAsync">Try again</button>
+    <ListHelper RouteStart="makes"/>
+}
+else
+{
+    <EditForm Model="Entity" OnValidSubmit="SaveAsync">
+        <MakeEdit MakeInstance="Entity"/>
+        <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+        <div class="pt-4">
+            <button type="submit" class="btn btn-primary" disabled="@_isSubmitting">
+                @(_isSubmitting
+                    ? "Saving..."
+                    : "Save")
+            </button>
+            | <ListHelper RouteStart="makes"/>
+        </div>
+    </EditForm>
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private bool _isSubmitting;
+    protected override Task OnParametersSetAsync() => LoadAsync();
+    private Task LoadAsync() => LoadMakeAsync(Id);
+
+    private async Task SaveAsync()
+    {
+        if (_isSubmitting)
+        {
+            return;
+        }
+
+        var version = LoadVersion;
+        var make = Entity;
+        _isSubmitting = true;
+        ClearError();
+        try
+        {
+            var updated = await MakeDataServiceInstance.UpdateEntityAsync(make);
+            if (IsCurrentLoad(version))
+            {
+                if (updated is null)
+                {
+                    ErrorMessage = "Make not found. Return to the list and refresh it.";
+                }
+                else
+                {
+                    Navigation.NavigateTo($"/makes/details/{updated.Id}");
+                }
+            }
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (IsCurrentLoad(version))
+            {
+                ReportError("Unable to save the make. Check its current details before retrying.", ex);
+            }
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+
+}

@@ -1,0 +1,38 @@
+﻿@if (_loading)
+{
+    <div class="text-light px-3">
+        <span class="fa-solid fa-spinner pe-2" aria-hidden="true"></span>Loading...
+    </div>
+}
+else
+{
+    <NavLink class="nav-link ps-5" href="cars/index" Match="NavLinkMatch.All">
+        <span aria-hidden="true"></span> All
+    </NavLink>
+    @if (_makes.Count == 0)
+    {
+        <div class="text-light px-3">No makes available.</div>
+    }
+
+    @foreach (var m in _makes)
+    {
+        var link = $"cars/index/{m.Id}/{Uri.EscapeDataString(m.Name)}";
+        <NavLink class="nav-link ps-5" href="@link" Match="NavLinkMatch.All">
+            <span aria-hidden="true"></span> @m.Name
+        </NavLink>
+    }
+}
+@code {
+    private List<Make> _makes = [];
+
+    private bool _loading = true;
+
+    [Inject]
+    private IMakeDataService MakeDataService { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        _makes = (await MakeDataService.GetAllEntitiesAsync()).ToList();
+        _loading = false;
+    }
+}

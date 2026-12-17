@@ -1,0 +1,13 @@
+<DataAnnotationsValidator/>
+<ValidationSummary/>
+<label class="col-form-label" for="make-name">Name</label>
+<InputText id="make-name" class="form-control" @bind-Value="MakeInstance.Name"/>
+<ValidationMessage For="() => MakeInstance.Name"/>
+
+@code {
+
+    [Parameter]
+    [EditorRequired]
+    public Make MakeInstance { get; set; }
+
+}

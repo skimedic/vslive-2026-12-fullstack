@@ -1,0 +1,31 @@
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var make in Makes)
+        {
+            <tr @key="make.Id">
+                <td>@make.Name</td>
+                <td>
+                    <EditHelper Id="@make.Id" RouteStart="makes"/>
+                    <DetailsHelper Id="@make.Id" RouteStart="makes"/>
+                    <DeleteHelper Id="@make.Id" RouteStart="makes"/>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@code {
+
+    [Parameter]
+    [EditorRequired]
+    public List<Make> Makes { get; set; }
+
+}

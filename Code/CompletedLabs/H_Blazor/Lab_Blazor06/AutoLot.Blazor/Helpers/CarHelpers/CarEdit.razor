@@ -1,0 +1,62 @@
+﻿<DataAnnotationsValidator/>
+<ValidationSummary/>
+<div>
+    <label class="col-form-label" for="@nameof(Car.MakeId)">
+        <DisplayName For="() => CarInstance.MakeId"/>
+    </label>
+    <InputSelect class="form-control" @bind-Value="CarInstance.MakeId" id="@nameof(Car.MakeId)">
+        @foreach (var item in Makes)
+        {
+            <option value="@item.Id">@item.Name</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => CarInstance.MakeId"/>
+</div>
+<div>
+    <label class="col-form-label" for="@nameof(Car.Color)">
+        <DisplayName For="() => CarInstance.Color"/>
+    </label>
+    <InputText class="form-control" @bind-Value="CarInstance.Color" id="@nameof(Car.Color)"/>
+    <ValidationMessage For="() => CarInstance.Color"/>
+</div>
+<div>
+    <label class="col-form-label" for="@nameof(Car.PetName)">
+        <DisplayName For="() => CarInstance.PetName"/>
+    </label>
+    <InputText class="form-control" @bind-Value="CarInstance.PetName" id="@nameof(Car.PetName)"/>
+    <ValidationMessage For="() => CarInstance.PetName"/>
+</div>
+<div>
+    <label class="col-form-label" for="@nameof(Car.Price)">
+        <DisplayName For="() => CarInstance.Price"/>
+    </label>
+    <InputText class="form-control" @bind-Value="CarInstance.Price" id="@nameof(Car.Price)"/>
+    <ValidationMessage For="() => CarInstance.Price"/>
+</div>
+<div>
+    <label class="col-form-label" for="@nameof(Car.DateBuilt)">
+        <DisplayName For="() => CarInstance.DateBuilt"/>
+    </label>
+    <InputDate class="form-control" @bind-Value="CarInstance.DateBuilt"
+               id="@nameof(Car.DateBuilt)"/>
+    <ValidationMessage For="() => CarInstance.DateBuilt"/>
+</div>
+<div>
+    <label class="col-form-label" for="@nameof(Car.IsDrivable)">
+        <DisplayName For="() => CarInstance.IsDrivable"/>
+    </label>
+    <InputCheckbox @bind-Value="CarInstance.IsDrivable" id="@nameof(Car.IsDrivable)"/>
+    <ValidationMessage For="() => CarInstance.IsDrivable"/>
+</div>
+
+@code {
+
+    [Parameter]
+    [EditorRequired]
+    public List<Make> Makes { get; set; }
+
+    [Parameter]
+    [EditorRequired]
+    public Car CarInstance { get; set; } = default!;
+
+}

@@ -1,0 +1,16 @@
+﻿// Copyright Information
+// ==================================
+// AutoLot - AutoLot.Blazor - GlobalUsings.cs
+// All samples copyright Philip Japikse
+// http://www.skimedic.com 2026/12/07
+// ==================================
+
+global using AutoLot.Blazor.Models.Entities;
+global using AutoLot.Blazor.Models.Entities.Base;
+global using AutoLot.Blazor.Models.Validation;
+global using AutoLot.Blazor.Models.ViewModels;
+
+global using AutoLot.Blazor.Services;
+global using AutoLot.Blazor.Services.Base;
+global using AutoLot.Blazor.Services.Interfaces;
+global using AutoLot.Blazor.Services.Interfaces.Base;

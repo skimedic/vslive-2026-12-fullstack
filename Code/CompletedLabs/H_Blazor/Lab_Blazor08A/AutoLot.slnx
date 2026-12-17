@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/SolutionItems/">
+    <File Path="Blazor_Lab8A.txt" />
+  </Folder>
+  <Project Path="AutoLot.Blazor.Models/AutoLot.Blazor.Models.csproj" />
+  <Project Path="AutoLot.Blazor/AutoLot.Blazor.csproj" />
+  <Project Path="AutoLot.ShortApi/AutoLot.ShortApi.csproj" />
+</Solution>

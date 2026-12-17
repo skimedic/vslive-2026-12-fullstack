@@ -1,0 +1,58 @@
+﻿<h3>@Title</h3>
+<label for="@_inputId">@FieldDisplayName:</label>
+<input id="@_inputId" type="text" @bind-value="_data" size="25"/><hr/>
+<button type="button" @onclick="SaveToLocalStorageAsync">Save to @StorageType Storage</button>
+<button type="button" @onclick="ReadFromLocalStorageAsync">Read from @StorageType Storage</button>
+<div class="mt-4">@_message</div>
+
+@code {
+    private readonly string _inputId = $"storage-data-{Guid.NewGuid():N}";
+    private string _data;
+    private string _message;
+
+    [Parameter]
+    [EditorRequired]
+    public string Title { get; set; }
+
+    [Parameter]
+    [EditorRequired]
+    public string FieldDisplayName { get; set; }
+
+    [Parameter]
+    [EditorRequired]
+    public string StorageType { get; set; }
+
+    [Parameter]
+    [EditorRequired]
+    public EventCallback<string> OnDataReturnedCallback { get; set; }
+
+    [Parameter]
+    [EditorRequired]
+    public IBrowserStorageService<StateData> StorageService { get; set; }
+
+    async Task SaveToLocalStorageAsync()
+    {
+        if (string.IsNullOrEmpty(_data))
+        {
+            return;
+        }
+
+        var dataInfo = new StateData()
+        {
+            Value = _data,
+            Length = _data!.Length,
+            Timestamp = DateTime.Now
+        };
+        await StorageService!.SetItemAsync("localStorageData", dataInfo);
+        _message = "Saved";
+    }
+
+    async Task ReadFromLocalStorageAsync()
+    {
+        StateData savedData = await StorageService!.GetItemAsync("localStorageData");
+        string result = $"localStorageData = {savedData?.Value ?? "Missing"}";
+        await OnDataReturnedCallback.InvokeAsync(result);
+        _message = "";
+    }
+
+}

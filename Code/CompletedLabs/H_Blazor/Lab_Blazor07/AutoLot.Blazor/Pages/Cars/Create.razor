@@ -1,0 +1,128 @@
+@page "/cars/create"
+@inherits CarBase
+<PageTitle>Create Vehicle</PageTitle>
+<h1>Create a New Car</h1>
+@if (_loading)
+{
+    <div>
+        <em>Loading...</em>
+    </div>
+}
+else if (!_ready)
+{
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    <button type="button" class="btn btn-secondary" @onclick="LoadAsync">Try again</button>
+    <ListHelper RouteStart="cars"/>
+}
+else
+{
+    <EditForm Model="Entity" OnValidSubmit="AddCarAsync" OnInvalidSubmit="HandleInvalidSubmit">
+        <CarEdit CarInstance="Entity" Makes="_makes"/>
+        <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+        @if (!string.IsNullOrEmpty(ValidationErrorMessage))
+        {
+            <div class="text-danger" role="alert">@ValidationErrorMessage</div>
+        }
+        <div class="pt-4">
+            <button type="submit" class="btn btn-success" disabled="@_isSubmitting">
+                @(_isSubmitting
+                    ? "Creating..."
+                    : "Create") <i class="fa-solid fa-plus"></i>
+            </button>
+            | <ListHelper RouteStart="cars"/>
+        </div>
+        @if (_isSubmitting)
+        {
+            <p class="pt-2" role="status" aria-live="polite">Creating vehicle...</p>
+        }
+    </EditForm>
+}
+
+@code {
+    private bool _isSubmitting;
+    private bool _loading = true;
+    private bool _ready;
+
+    [Inject]
+    private IMakeDataService MakeDataServiceInstance { get; set; }
+
+    public async Task AddCarAsync(EditContext context)
+    {
+        if (_isSubmitting)
+        {
+            return;
+        }
+
+        ValidationErrorMessage = null;
+        ClearError();
+        _isSubmitting = true;
+        try
+        {
+            var car = await CarDataServiceInstance.AddEntityAsync(Entity) ?? throw new InvalidDataException("The service returned no created vehicle.");
+            if (!IsDisposed)
+            {
+                Navigation.NavigateTo($"/cars/details/{car.Id}");
+            }
+        }
+        catch (MakeValidationException ex)
+        {
+            if (!IsDisposed)
+            {
+                ErrorMessage = ex.Message;
+            }
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (!IsDisposed)
+            {
+                ReportError("Unable to create the vehicle. Check the inventory before retrying; the request may have been completed.", ex);
+            }
+            else
+            {
+                Console.WriteLine("Unable to create the vehicle.");
+            }
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+
+    protected override Task OnInitializedAsync()
+    {
+        Entity = new Car();
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _ready = false;
+        ClearError();
+        try
+        {
+            var makes = await MakeDataServiceInstance.GetAllEntitiesAsync() ?? throw new InvalidDataException("The service returned no makes list.");
+            _makes = makes.ToList();
+            if (_makes.Count == 0)
+            {
+                ErrorMessage = "No makes are available. Add a make before creating a vehicle.";
+                return;
+            }
+
+            _ready = true;
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            ReportError("Unable to load makes. Try again.", ex);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private List<Make> _makes =
+    [
+    ];
+
+}

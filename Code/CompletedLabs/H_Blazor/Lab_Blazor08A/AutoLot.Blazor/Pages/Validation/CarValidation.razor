@@ -1,0 +1,162 @@
+@page "/validations/car-validation"
+@implements IDisposable
+@inject IServiceProvider Services
+<PageTitle>Car Validation</PageTitle>
+<h3>Car Validation</h3>
+<p>This simulated availability check treats the pet name "Roadster" as unavailable. A real server must validate independently.</p>
+<div class="row">
+    <EditForm EditContext="_editContext" OnValidSubmit="ProcessOrder" OnInvalidSubmit="StopOrder">
+        <ValidationSummary />
+        <fieldset disabled="@_editContext.IsValidationPending()">
+            <div>
+                <label class="col-form-label" for="@nameof(Car.Id)">Id</label>
+                <InputNumber Id="@nameof(Car.Id)" class="form-control" @bind-Value="_entity.Id"
+                             DisplayName="Vehicle ID" ParsingErrorMessage="The {0} is Required" />
+                <ValidationMessage For="() => _entity.Id" />
+            </div>
+            <div>
+                <label class="col-form-label" for="@nameof(Car.PetName)">Pet Name</label>
+                <InputText Id="@nameof(Car.PetName)" class="form-control" @bind-Value="_entity.PetName" />
+                @if (_editContext.IsValidationPending(_petNameField) || _editContext.IsValidationPending())
+                {
+                    <div role="status">Checking pet name availability...</div>
+                }
+                @if (_editContext.IsValidationFaulted(_petNameField) || _editContext.IsValidationFaulted())
+                {
+                    <div class="text-danger" role="alert">The availability check failed. Try again.</div>
+                }
+                <ValidationMessage For="() => _entity.PetName" />
+            </div>
+            <div>
+                <label class="col-form-label" for="@nameof(Car.MakeId)">Make</label>
+                <InputSelect Id="@nameof(Car.MakeId)" class="form-control" @bind-Value="_entity.MakeId">
+                    @foreach (var item in _makes)
+                    {
+                        <option value="@item.Id">@item.Name</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="() => _entity.MakeId" />
+            </div>
+            <div>
+                <label class="col-form-label" for="@nameof(Car.IsDrivable)">IsDrivable</label>
+                <InputCheckbox Id="@nameof(Car.IsDrivable)" @bind-Value="_entity.IsDrivable" />
+                <ValidationMessage For="() => _entity.IsDrivable" />
+            </div>
+            <div>
+                <label class="col-form-label" for="@nameof(Car.DateBuilt)">Date Built</label>
+                <InputDate Id="@nameof(Car.DateBuilt)" class="form-control"
+                           @bind-Value="_entity.DateBuilt" />
+                <ValidationMessage For="() => _entity.DateBuilt" />
+            </div>
+            <div>
+                <label class="col-form-label" for="@nameof(Car.Price)">Price</label>
+                <InputText Id="@nameof(Car.Price)" class="form-control" @bind-Value="_entity.Price" />
+                <ValidationMessage For="() => _entity.Price" />
+            </div>
+            <div class="pt-4">
+                <button type="submit">Process Car</button>
+            </div>
+        </fieldset>
+    </EditForm>
+
+    <ConfirmDialog Show="_showAlert" OnOk="@(() => _showAlert = false)">
+        <ChildContent>
+            <h1>Validation succeeded</h1>
+            <p>This demonstration does not save the car.</p>
+        </ChildContent>
+    </ConfirmDialog>
+</div>
+
+@code {
+    private bool _showAlert = false;
+    private readonly CancellationTokenSource _disposeCancellation = new();
+    private EditContext _editContext;
+    private FieldIdentifier _petNameField;
+    private ValidationMessageStore _availabilityMessages;
+    private IDisposable _dataAnnotationsSubscription;
+
+    private Car _entity = new Car
+    {
+        Id = 4,
+        Color = "Yellow",
+        PetName = "Hank",
+        MakeId = 5,
+        IsDrivable = true,
+        DateBuilt = new DateTime(2022, 01, 01),
+        Price = "$99,999.99"
+    };
+
+    private readonly List<Make> _makes =
+    [
+        new() { Id = 1, Name = "VW" }, new() { Id = 2, Name = "Ford" }, new() { Id = 3, Name = "Saab" }, new() { Id = 4, Name = "Yugo" }, new() { Id = 5, Name = "BMW" }, new() { Id = 6, Name = "Pinto" }
+    ];
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(_entity);
+        _petNameField = _editContext.Field(nameof(Car.PetName));
+        _availabilityMessages = new ValidationMessageStore(_editContext);
+        // Data annotations for this field are synchronous; register them before the async check.
+        _dataAnnotationsSubscription = _editContext.EnableDataAnnotationsValidation(Services);
+        _editContext.OnFieldChanged += HandleFieldChanged;
+        _editContext.OnValidationRequested += HandleValidationRequested;
+        _editContext.OnValidationStateChanged += HandleValidationStateChanged;
+    }
+
+    private void HandleFieldChanged(object sender, FieldChangedEventArgs args)
+    {
+        if (args.FieldIdentifier.Equals(_petNameField))
+        {
+            _editContext.RegisterAsyncFieldValidator(_petNameField, CheckPetNameAsync);
+        }
+    }
+
+    private void HandleValidationRequested(object sender, ValidationRequestedEventArgs args)
+       => args.AddAsyncValidator(CheckPetNameAsync);
+
+    private void HandleValidationStateChanged(object sender, ValidationStateChangedEventArgs args)
+       => StateHasChanged();
+
+    private async Task CheckPetNameAsync(CancellationToken cancellationToken)
+    {
+        _availabilityMessages.Clear(_petNameField);
+        _editContext.NotifyValidationStateChanged();
+        var petName = _entity.PetName;
+        if (string.IsNullOrWhiteSpace(petName))
+        {
+            return;
+        }
+
+        using var linkedCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, _disposeCancellation.Token);
+        // Simulates a remote lookup; the server remains responsible for enforcing its own rules.
+        await Task.Delay(800, linkedCancellation.Token);
+        linkedCancellation.Token.ThrowIfCancellationRequested();
+        if (string.Equals(petName.Trim(), "Roadster", StringComparison.OrdinalIgnoreCase))
+        {
+            _availabilityMessages.Add(_petNameField, "This pet name is unavailable in the demonstration.");
+        }
+        _editContext.NotifyValidationStateChanged();
+    }
+
+    public void ProcessOrder(EditContext context)
+    {
+        Console.WriteLine("Car is valid");
+        _showAlert = true;
+    }
+
+    public void StopOrder(EditContext context)
+    {
+        Console.WriteLine($"Car is invalid {string.Join(",", context.GetValidationMessages())}");
+    }
+
+    public void Dispose()
+    {
+        _editContext.OnFieldChanged -= HandleFieldChanged;
+        _editContext.OnValidationRequested -= HandleValidationRequested;
+        _editContext.OnValidationStateChanged -= HandleValidationStateChanged;
+        _disposeCancellation.Cancel();
+        _dataAnnotationsSubscription.Dispose();
+        _disposeCancellation.Dispose();
+    }
+
+}

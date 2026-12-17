@@ -1,0 +1,63 @@
+@page "/makes/index"
+@inherits MakeBase
+<PageTitle>Makes Admin</PageTitle>
+<h1>Makes Admin</h1>
+<CreateHelper RouteStart="makes"/>
+@if (IsLoading)
+{
+    <p>
+        <em>Loading...</em>
+    </p>
+}
+else if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    <button type="button" class="btn btn-secondary" @onclick="LoadAsync">Try again</button>
+}
+else if (_makes.Count == 0)
+{
+    <p>No makes are available.</p>
+}
+else
+{
+    <MakeList Makes="_makes"/>
+}
+
+@code {
+
+    private List<Make> _makes =
+    [
+    ];
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        IsLoading = true;
+        ClearError();
+        try
+        {
+            var makes = await MakeDataServiceInstance.GetAllEntitiesAsync() ?? throw new InvalidDataException("The service returned no makes list.");
+            if (!IsDisposed)
+            {
+                _makes = makes.ToList();
+            }
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (!IsDisposed)
+            {
+                ReportError("Unable to load makes. Try again.", ex);
+            }
+        }
+
+        finally
+        {
+            if (!IsDisposed)
+            {
+                IsLoading = false;
+            }
+        }
+    }
+
+}

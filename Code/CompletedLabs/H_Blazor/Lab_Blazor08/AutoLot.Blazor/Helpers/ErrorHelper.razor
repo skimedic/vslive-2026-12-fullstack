@@ -1,0 +1,20 @@
+﻿@if (!string.IsNullOrEmpty(Message))
+{
+    <div class="text-danger" role="alert">
+        <div>@Message</div>
+        @if (!string.IsNullOrEmpty(Details))
+        {
+            <pre style="white-space: pre-wrap; overflow-wrap: anywhere;">@Details</pre>
+        }
+    </div>
+}
+
+@code {
+
+    [Parameter]
+    public string Message { get; set; }
+
+    [Parameter]
+    public string Details { get; set; }
+
+}

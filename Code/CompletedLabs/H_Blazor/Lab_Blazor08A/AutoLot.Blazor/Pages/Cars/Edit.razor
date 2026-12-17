@@ -1,0 +1,173 @@
+@page "/cars/edit/{Id:int}"
+@inherits CarBase
+<h1>Edit Vehicle</h1>
+@if (_loading)
+{
+    <div>
+        <em>Loading...</em>
+    </div>
+    <PageTitle>Edit Vehicle</PageTitle>
+}
+else if (!_ready)
+{
+    <PageTitle>Edit Vehicle</PageTitle>
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    <button type="button" class="btn btn-secondary" @onclick="LoadAsync">Try again</button>
+    <ListHelper RouteStart="cars"/>
+}
+else
+{
+    <PageTitle>Edit @Entity.PetName</PageTitle>
+    <h1>Edit Details for @Entity.PetName</h1>
+    <EditForm Model="Entity" OnValidSubmit="SaveCarAsync" OnInvalidSubmit="HandleInvalidSubmit">
+        <CarEdit CarInstance="Entity" Makes="_makes"/>
+        <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+        @if (!string.IsNullOrEmpty(ValidationErrorMessage))
+        {
+            <div class="text-danger" role="alert">@ValidationErrorMessage</div>
+        }
+        <div class="pt-4">
+            <button type="submit" class="btn btn-primary" disabled="@disabled">
+                Save <i class="fa-solid fa-save"></i>
+            </button>
+            | <ListHelper RouteStart="cars"/>
+        </div>
+        <div class="pt-2">@savingMessage</div>
+    </EditForm>
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    [Inject]
+    private IMakeDataService MakeDataServiceInstance { get; set; }
+
+    private bool disabled = false;
+    private bool _loading = true;
+    private bool _ready;
+    private string savingMessage = "";
+
+    public async Task SaveCarAsync(EditContext context)
+    {
+        if (disabled)
+        {
+            return;
+        }
+
+        var version = LoadVersion;
+        var car = Entity;
+        ValidationErrorMessage = null;
+        ClearError();
+        disabled = true;
+        savingMessage = "Saving (with a built-in delay)...";
+        try
+        {
+            await Task.Delay(5000);
+            if (!IsCurrentLoad(version))
+            {
+                return;
+            }
+
+            var updated = await CarDataServiceInstance.UpdateEntityAsync(car);
+            if (!IsCurrentLoad(version))
+            {
+                return;
+            }
+
+            if (updated is null)
+            {
+                ErrorMessage = "The vehicle could not be found. Return to the inventory and refresh it.";
+                return;
+            }
+
+            Navigation.NavigateTo($"/cars/details/{car.Id}");
+        }
+        catch (MakeValidationException ex)
+        {
+            if (IsCurrentLoad(version))
+            {
+                ErrorMessage = ex.Message;
+            }
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (IsCurrentLoad(version))
+            {
+                ReportError("Unable to save the vehicle. Check its current details before retrying.", ex);
+            }
+            else
+            {
+                Console.WriteLine("Unable to save the previous vehicle.");
+            }
+        }
+        finally
+        {
+            disabled = false;
+            savingMessage = "";
+        }
+    }
+
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        var version = BeginLoad();
+        var id = Id;
+        _loading = true;
+        _ready = false;
+        Entity = null;
+        ValidationErrorMessage = null;
+        ClearError();
+        try
+        {
+            var car = await FindCarAsync(id);
+            if (!IsCurrentLoad(version))
+            {
+                return;
+            }
+
+            if (car is null)
+            {
+                ErrorMessage = "Vehicle not found.";
+                return;
+            }
+
+            var makes = await MakeDataServiceInstance.GetAllEntitiesAsync() ?? throw new InvalidDataException("The service returned no makes list.");
+            if (!IsCurrentLoad(version))
+            {
+                return;
+            }
+
+            _makes = makes.ToList();
+            if (_makes.Count == 0)
+            {
+                ErrorMessage = "No makes are available. A vehicle cannot be edited without a make.";
+                return;
+            }
+
+            Entity = car;
+            _ready = true;
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (IsCurrentLoad(version))
+            {
+                ReportError("Unable to load the vehicle or makes. Try again.", ex);
+            }
+        }
+        finally
+        {
+            if (IsCurrentLoad(version))
+            {
+                _loading = false;
+            }
+        }
+    }
+
+    private List<Make> _makes =
+    [
+    ];
+
+}

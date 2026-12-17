@@ -1,0 +1,32 @@
+@page "/makes/details/{Id:int}"
+@inherits MakeBase
+<PageTitle>Make Details</PageTitle>
+<h1>Make Details</h1>
+@if (IsLoading)
+{
+    <p>
+        <em>Loading...</em>
+    </p>
+}
+else if (Entity is null)
+{
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    <button type="button" class="btn btn-secondary" @onclick="LoadAsync">Try again</button>
+    <ListHelper RouteStart="makes"/>
+}
+else
+{
+    <MakeDetail MakeInstance="Entity"/>
+    <EditHelper Id="@Entity.Id" RouteStart="makes"/>
+    <DeleteHelper Id="@Entity.Id" RouteStart="makes"/>
+    <ListHelper RouteStart="makes"/>
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    protected override Task OnParametersSetAsync() => LoadAsync();
+    private Task LoadAsync() => LoadMakeAsync(Id);
+}

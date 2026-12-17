@@ -1,0 +1,89 @@
+@page "/cars/index"
+@page "/cars/index/{MakeId:int?}/{MakeName}"
+@inherits CarBase
+<h1>Vehicle Inventory</h1>
+@if (!MakeName.Equals("All", StringComparison.OrdinalIgnoreCase))
+{
+    <h3>@MakeName</h3>
+    <PageTitle>@MakeName Inventory</PageTitle>
+}
+else
+{
+    <PageTitle>Vehicle Inventory</PageTitle>
+}
+<CreateHelper RouteStart="cars"></CreateHelper>
+<p/>
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <div class="text-warning" role="alert">
+        <div>@_errorMessage</div>
+        @if (HostEnv.IsDevelopment() && !string.IsNullOrEmpty(_errorDetails))
+        {
+            <pre style="white-space: pre-wrap; overflow-wrap: anywhere;">@_errorDetails</pre>
+        }
+    </div>
+}
+else if (!_cars.Any())
+{
+    <div>
+        <em>Loading...</em>
+    </div>
+}
+else
+{
+    <CarList Cars="_cars"/>
+}
+@if (HostEnv.IsDevelopment())
+{
+    <h2>Development</h2>
+}
+
+@code {
+
+    [Parameter]
+    public int? MakeId { get; set; }
+
+    [Parameter]
+    public string MakeName { get; set; }
+
+    [Inject]
+    IWebAssemblyHostEnvironment HostEnv { get; set; }
+
+    private string _errorMessage = string.Empty;
+    private string _errorDetails = string.Empty;
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        await base.SetParametersAsync(parameters);
+        MakeName ??= "All";
+        _errorMessage = string.Empty;
+        _errorDetails = string.Empty;
+        _cars.Clear();
+        try
+        {
+            _cars = MakeId is > 0
+                ? (await CarDataServiceInstance.GetByMakeAsync(MakeId.Value)).ToList()
+                : (await CarDataServiceInstance.GetAllEntitiesAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = "An error occurred loading the inventory.";
+            if (HostEnv.IsDevelopment())
+            {
+                _errorDetails = ex.ToString();
+                Console.WriteLine(ex);
+            }
+            else
+            {
+                Console.WriteLine(_errorMessage);
+            }
+        }
+
+        StateHasChanged();
+    }
+
+    private List<Car> _cars =
+    [
+    ];
+
+}

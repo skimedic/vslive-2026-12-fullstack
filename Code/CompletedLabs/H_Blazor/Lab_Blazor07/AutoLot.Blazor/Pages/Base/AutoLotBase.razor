@@ -1,0 +1,41 @@
+﻿@implements IDisposable
+
+@code {
+
+    [Inject]
+    protected NavigationManager Navigation { get; set; }
+
+    [Inject]
+    protected IWebAssemblyHostEnvironment Environment { get; set; }
+
+    protected string ErrorMessage;
+    protected string ErrorDetails;
+    protected bool IsDisposed { get; private set; }
+    protected int LoadVersion { get; private set; }
+    protected int BeginLoad() => ++LoadVersion;
+    protected bool IsCurrentLoad(int version) => !IsDisposed && version == LoadVersion;
+    protected static bool IsServiceError(Exception ex) => ex is HttpRequestException or TaskCanceledException or JsonException or InvalidDataException;
+
+    protected void ClearError()
+    {
+        ErrorMessage = null;
+        ErrorDetails = null;
+    }
+
+    protected void ReportError(string message,
+        Exception ex)
+    {
+        ErrorMessage = message;
+        if (Environment.IsDevelopment())
+        {
+            ErrorDetails = ex.ToString();
+            Console.WriteLine(ex);
+        }
+        else
+        {
+            Console.WriteLine(message);
+        }
+    }
+
+    public void Dispose() => IsDisposed = true;
+}

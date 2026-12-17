@@ -1,0 +1,182 @@
+@page "/cars/delete/{Id:int}"
+@inherits CarBase
+<h1>Delete Vehicle</h1>
+@if (_loading)
+{
+    <div>
+        <em>Loading...</em>
+    </div>
+    <PageTitle>Delete Vehicle</PageTitle>
+}
+else if (Entity == null)
+{
+    <PageTitle>Delete Vehicle</PageTitle>
+    <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+    <button type="button" class="btn btn-secondary" @onclick="LoadAsync">Try again</button>
+    <ListHelper RouteStart="cars"/>
+}
+else
+{
+    <PageTitle>Delete @Entity.PetName</PageTitle>
+    <CarDetail CarInstance="Entity"/>
+    @if (_confirmingDelete)
+    {
+        <section class="pt-4" aria-labelledby="delete-confirmation-heading">
+            <h2 id="delete-confirmation-heading" tabindex="-1" @ref="_confirmationHeading">
+                Confirm deletion
+            </h2>
+            <p>Are you sure you want to delete @Entity.PetName? This cannot be undone.</p>
+            <EditForm Model="Entity" OnValidSubmit="DeleteCarAsync"
+                      OnInvalidSubmit="HandleInvalidSubmit">
+                <ErrorHelper Message="@ErrorMessage" Details="@ErrorDetails"/>
+                @if (!string.IsNullOrEmpty(ValidationErrorMessage))
+                {
+                    <div class="text-danger" role="alert">@ValidationErrorMessage</div>
+                }
+                <button type="submit" class="btn btn-danger" disabled="@_isSubmitting">
+                    @(_isSubmitting
+                        ? "Deleting..."
+                        : "Confirm delete")
+                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-secondary" disabled="@_isSubmitting"
+                        @onclick="CancelDelete">
+                    Cancel
+                </button>
+                @if (_isSubmitting)
+                {
+                    <p class="pt-2" role="status" aria-live="polite">Deleting vehicle...</p>
+                }
+            </EditForm>
+        </section>
+    }
+
+    else
+    {
+        <div class="pt-4">
+            <button type="button" class="btn btn-danger" @ref="_deleteButton"
+                    @onclick="ShowConfirmation">
+                Delete <i class="fa-solid fa-trash" aria-hidden="true"></i>
+            </button>
+            | <ListHelper RouteStart="cars"/>
+        </div>
+    }
+}
+
+@code {
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private bool _isSubmitting;
+    private bool _confirmingDelete;
+    private bool _focusPending;
+    private bool _loading = true;
+    private ElementReference _confirmationHeading;
+    private ElementReference _deleteButton;
+
+    private void ShowConfirmation()
+    {
+        _confirmingDelete = true;
+        _focusPending = true;
+    }
+
+    private void CancelDelete()
+    {
+        _confirmingDelete = false;
+        _focusPending = true;
+        ValidationErrorMessage = null;
+        ClearError();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusPending)
+        {
+            _focusPending = false;
+            await (_confirmingDelete
+                ? _confirmationHeading
+                : _deleteButton).FocusAsync();
+        }
+    }
+
+    public async Task DeleteCarAsync(EditContext context)
+    {
+        if (!_confirmingDelete || _isSubmitting)
+        {
+            return;
+        }
+
+        var version = LoadVersion;
+        var car = Entity;
+        ValidationErrorMessage = null;
+        ClearError();
+        _isSubmitting = true;
+        try
+        {
+            await CarDataServiceInstance.DeleteEntityAsync(car);
+            if (IsCurrentLoad(version))
+            {
+                Navigation.NavigateTo("/cars/index");
+            }
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (IsCurrentLoad(version))
+            {
+                ReportError("Unable to delete the vehicle. Check the inventory before retrying; the request may have been completed.", ex);
+            }
+            else
+            {
+                Console.WriteLine("Unable to delete the previous vehicle.");
+            }
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        var version = BeginLoad();
+        var id = Id;
+        _loading = true;
+        _confirmingDelete = false;
+        _focusPending = false;
+        ValidationErrorMessage = null;
+        Entity = null;
+        ClearError();
+        try
+        {
+            var car = await FindCarAsync(id);
+            if (!IsCurrentLoad(version))
+            {
+                return;
+            }
+
+            Entity = car;
+            if (car is null)
+            {
+                ErrorMessage = "Vehicle not found.";
+            }
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (IsCurrentLoad(version))
+            {
+                ReportError("Unable to load the vehicle. Try again.", ex);
+            }
+        }
+        finally
+        {
+            if (IsCurrentLoad(version))
+            {
+                _loading = false;
+            }
+        }
+    }
+
+}

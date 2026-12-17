@@ -1,0 +1,52 @@
+@inherits AutoLotBase
+
+@code {
+
+    [Inject]
+    protected IMakeDataService MakeDataServiceInstance { get; set; }
+
+    protected Make Entity;
+    protected bool IsLoading;
+
+    protected async Task LoadMakeAsync(int id)
+    {
+        var version = BeginLoad();
+        IsLoading = true;
+        Entity = null;
+        ClearError();
+        try
+        {
+            var make = await MakeDataServiceInstance.GetEntityAsync(id);
+            if (IsCurrentLoad(version))
+            {
+                Entity = make;
+                if (make is null)
+                {
+                    ErrorMessage = "Make not found.";
+                }
+            }
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            if (IsCurrentLoad(version))
+            {
+                ErrorMessage = "Make not found.";
+            }
+        }
+        catch (Exception ex) when (IsServiceError(ex))
+        {
+            if (IsCurrentLoad(version))
+            {
+                ReportError("Unable to load the make. Try again.", ex);
+            }
+        }
+        finally
+        {
+            if (IsCurrentLoad(version))
+            {
+                IsLoading = false;
+            }
+        }
+    }
+
+}
